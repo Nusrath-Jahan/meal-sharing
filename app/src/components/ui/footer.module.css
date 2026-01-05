@@ -1,34 +1,71 @@
 .footerContainer {
-  min-height: 70vh;
+  min-height: 40vh;
   position: relative;
-  padding-bottom: 2rem;
 }
 
 .footer {
-  position: absolute;
   background-color: #e3f79d;
-  color: rgb(12, 12, 12);
-  font-size: 0.9rem;
-  padding: 1rem;
-  text-align: center;
-  bottom: 0;
+  color: #0c0c0c;
+  padding: 3rem 2rem;
   width: 100%;
+
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 2rem;
 }
 
+/* Section wrapper */
+.footerSection {
+  max-width: 220px;
+}
+
+/* TITLES */
+.footerSection h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* NORMAL TEXT */
+.footerSection p {
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin: 0.3rem 0;
+  line-height: 1.5;
+}
+
+/* LINKS LIST */
 .footerLinks {
-  display: flex;
-  justify-content: center;
   list-style: none;
   padding: 0;
-  margin: 0.5rem 0;
-  gap: 1rem;
+  margin: 0;
+}
+
+.footerLinks li {
+  margin-bottom: 0.4rem;
 }
 
 .footerLinks a {
-  color: rgb(9, 8, 8);
+  font-size: 0.9rem;
+  color: #090808;
   text-decoration: none;
+  font-weight: 400;
 }
 
 .footerLinks a:hover {
+  text-decoration: underline;
+}
+
+/* Privacy policy link */
+.footerSection a {
+  font-size: 0.85rem;
+  color: #090808;
+  text-decoration: none;
+}
+
+.footerSection a:hover {
   text-decoration: underline;
 }

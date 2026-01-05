@@ -7,6 +7,7 @@ const Meal = ({
   variant = "default",
   showReviewbtn = true,
   showReservationbtn = true,
+  
 }) => {
   const navigate = useNavigate();
 
@@ -25,7 +26,11 @@ const Meal = ({
             alt={meal.title}
             className={styles["meal-image"]}
           />
-          <h3 className={styles["meal-title"]}>{meal.title}</h3>
+          <h1 className={styles["meal-title"]}>{meal.title}</h1>
+          <strong className={styles["meal-avail"]}>
+            Available Spots:
+          </strong>{" "}
+          {meal.available_spots}
           <p className={styles["meal-description"]}>{meal.description}</p>
           <p className={styles["meal-price"]}>{`Price: $${meal.price}`}</p>
         </>
@@ -36,7 +41,7 @@ const Meal = ({
             className={styles["res-btn"]}
             onClick={() => navigate(`/reservation/${meal.id}`)}
           >
-            Add a Reservation
+            Reservation
           </button>
         )}
         {showReviewbtn && meal?.id && (
@@ -44,14 +49,11 @@ const Meal = ({
             className={styles["res-btn"]}
             onClick={() => navigate(`/review/${meal.id}`)}
           >
-            Leave a Review
+            Review
           </button>
         )}
-
-        <p>
-          <strong>Available Spots:</strong> {meal.available_spots}
-        </p>
       </div>
+      <p></p>
     </div>
   );
 };

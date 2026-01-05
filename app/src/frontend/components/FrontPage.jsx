@@ -17,7 +17,7 @@ function HomePage() {
           throw new Error(`HTTP status error: ${res.status}`);
         }
         const data = await res.json();
-        setMeals(data.slice(0, 3));
+        setMeals(data.slice(0, 4));
       } catch (err) {
         console.error("Failed to fetch all meals from backend:", err);
         setError("Failed to load meals from the backend.");
@@ -42,7 +42,41 @@ function HomePage() {
       <header className={styles["header"]}></header>
 
       <main className={styles["main-content"]}>
-        <h1 className={styles["title"]}>Meal Sharing</h1>
+        <h1 className={styles["title"]}>Good Food</h1>
+        <h1 className={styles["title"]}>
+          {" "}
+          Delicious food, delivered to your doorstep
+        </h1>
+        <h1 className={styles["title"]}>
+          Order now and enjoy a healthy and delicious meal
+        </h1>
+        <h1 className={styles["title"]}> </h1>
+        <div className={styles["foodReview"]}>
+          {/* Left side - Image */}
+          <div className={styles["foodImage"]}>
+            <img
+              src="/../../public/images/Restaurant/istockphoto-2182896749-612x612.jpg"
+              alt="Fresh Ingredients"
+            />
+          </div>
+
+          {/* Right side - Text */}
+          <div className={styles["foodReviewText"]}>
+            <div>
+              <h2>Fresh ingredients, Fantastic Taste</h2>
+              <p className="text-700 pl-4 pr-4">
+                At Good Food, freshness and quality are paramount. Our foods are
+                prepared from carefully selected ingredients, so you always get
+                the best possible taste experience. We take pride in using the
+                highest quality ingredients – from juicy steaks to crispy
+                vegetables. Every bite is created with passion and care, so you
+                can enjoy food that tastes homemade and authentic. Taste the
+                difference when only the best ingredients find their way to your
+                plate!
+              </p>
+            </div>
+          </div>
+        </div>
 
         <div className={styles["mealsPreview"]}>
           <div className={styles["mealsGrid"]}>
@@ -51,6 +85,7 @@ function HomePage() {
                 key={index}
                 meal={meal}
                 showReviewButton={false}
+                showReservationbtn={true}
                 variant="home"
               />
             ))}

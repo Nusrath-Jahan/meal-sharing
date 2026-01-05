@@ -2,10 +2,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #e3f79d;
   color: rgb(3, 3, 3);
   border-radius: 20px;
-  padding: 1rem 1rem;
+  padding: 0.2rem 1rem;
 }
 
 .titleName {
@@ -18,7 +17,8 @@
 .navLinks {
   display: flex;
   list-style: none;
-  gap: 1rem;
+  gap: 3rem;
+   font-size: 25px;
 }
 
 .navLinks a {
@@ -44,3 +44,38 @@
   transform: scaleX(1);
   visibility: visible;
 }
+.orderNowBtn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #3ec0a4;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none; /* 🔥 removes underline */.orderNowBtn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #3ec0a4;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none; /* 🔥 removes underline */
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.orderNowBtn:hover {
+  background-color: #35aa92;
+}
+
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.orderNowBtn:hover {
+  background-color: #35aa92;
+}
+
