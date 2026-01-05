@@ -25,7 +25,7 @@ app.use(
 
 // Enable CORS for frontend
 const corsOptions = {
-  origin: "https://meal-share-app.netlify.app",
+  origin: ["http://localhost:3000", "https://meal-share-app.netlify.app"],
   optionsSuccessStatus: 200,
 };
 
