@@ -1,8 +1,7 @@
 .meal-card {
-  background-color: #a1d9cd;
+  background-color: #dbeaa2;
   border: 1px solid #e0e0e0;
   border-radius: 20px;
- 
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
   width: 300px;
@@ -19,7 +18,7 @@
 .meal-avail {
   display: flex;
   flex-direction: row;
-  justify-content:right;
+  justify-content: right;
   font-size: 10px;
   color: #333;
   margin: 8px 0;

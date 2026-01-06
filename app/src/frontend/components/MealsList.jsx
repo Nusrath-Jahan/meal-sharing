@@ -9,9 +9,8 @@ function MealsList() {
   const [searchTerm, setSearchTerm] = useState(""); // State for search input
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(""); // State for debounced search term
 
-  // State for sorting
-  const [sortField, setSortField] = useState("title"); // Default sorting field
-  const [sortDirection, setSortDirection] = useState("asc"); // Default sorting direction
+  // Sorting for price
+  const [priceOrder, setPriceOrder] = useState("");
 
   // Debouncing search input
   useEffect(() => {
@@ -41,8 +40,9 @@ function MealsList() {
       }
 
       // Add sorting parameters
-      queryParams.push(`sortKey=${sortField}`, `sortDir=${sortDirection}`);
-
+      if (priceOrder) {
+        queryParams.push(`sortKey=price`, `sortDir=${priceOrder}`);
+      }
       // Append query parameters to the URL
       if (queryParams.length > 0) {
         url += `?${queryParams.join("&")}`;
@@ -76,7 +76,7 @@ function MealsList() {
     } else {
       fetchMeals(); // Fetch all meals if no search term
     }
-  }, [debouncedSearchTerm, sortField, sortDirection]); // Re-fetch meals if sortField or sortDirection changes
+  }, [debouncedSearchTerm, priceOrder]); // Re-fetch meals if priceOrder changes
 
   // Handle form submission to search for meals
   const handleSearch = (e) => {
@@ -93,7 +93,6 @@ function MealsList() {
 
   return (
     <>
-  
       {/* Search Form and Sorting Controls on the Same Line */}
       <div className={styles["controls-container"]}>
         <form onSubmit={handleSearch}>
@@ -108,24 +107,15 @@ function MealsList() {
 
         {/* Sorting Controls */}
         <div className={styles["sorting-controls"]}>
-          <label htmlFor="sortField">Sort by:</label>
+          <label htmlFor="priceSort">Sort by price</label>
           <select
-            id="sortField"
-            value={sortField}
-            onChange={(e) => setSortField(e.target.value)}
+            id="priceSort"
+            value={priceOrder}
+            onChange={(e) => setPriceOrder(e.target.value)}
           >
-            <option value="title">Title</option>
-            <option value="price">Price</option>
-          </select>
-
-          <label htmlFor="sortDirection">Direction:</label>
-          <select
-            id="sortDirection"
-            value={sortDirection}
-            onChange={(e) => setSortDirection(e.target.value)}
-          >
-            <option value="asc">Ascending</option>
-            <option value="desc">Descending</option>
+            <option value="">Select</option>
+            <option value="asc">Price: Low → High </option>
+            <option value="desc">Price: High → Low </option>
           </select>
         </div>
       </div>
