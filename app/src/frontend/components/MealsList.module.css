@@ -1,76 +1,173 @@
-.meal-container {
+/* Container */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 20px;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Search Form Grouping */
+.search-form {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+/* Fixes the Giant Icon */
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  color: #9ca3af;
+}
+
+/* Input Styling */
+.search-input-wrapper input[type="text"] {
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 2.25rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input-wrapper input:focus {
+  border-color: #0f7d7d;
+  box-shadow: 0 0 0 3px rgba(15, 125, 125, 0.1);
+}
+
+/* Button */
+.controls-container button {
+  padding: 0.75rem 1.5rem;
+  background-color: #0f7d7d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(15, 125, 125, 0.25);
+}
+
+.controls-container button:hover {
+  background-color: #0a5555;
+  box-shadow: 0 6px 16px rgba(15, 125, 125, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Select Styling */
+.sorting-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sorting-controls select {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.sorting-controls select:focus {
+  outline: none;
+  border-color: #0f7d7d;
+  box-shadow: 0 0 0 3px rgba(15, 125, 125, 0.1);
+}
+
+.sorting-controls label {
+  font-size: 0.95rem;
+  color: #374151;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* .meal-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 3rem;
-  margin: 30px 150px;
+  margin: 30px 100px;
   position: relative;
-
-  width: 80%;
-}
+  width: 100%;
+} */
 
 .meals {
   text-align: center;
 }
 
 .meals-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
-  padding: 20px;
-}
-
-/* Style for the search form and sorting controls container */
-.controls-container {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  gap: 20px; /* Adds some space between the search and sorting controls */
-  padding: 10px;
-  background-color: #dbeaa2;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-/* Search input styles */
-.controls-container input[type="text"] {
-  flex: 1; /* Make the input take as much space as possible */
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 16px;
+.meal-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  width: 300px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
 }
 
-/* Search button styles */
-.controls-container button {
-  padding: 8px 12px;
-  background-color: #3ec1a2;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.controls-container button:hover {
-  background-color: #276f5e;
-}
-
-/* Sorting controls container */
-.sorting-controls {
-  display: flex;
-  gap: 10px;
+.meal-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 0;
+  margin-bottom: 0;
   align-items: center;
 }
 
-.sorting-controls select {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 16px;
+.meal-avail {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0.5rem;
 }
 
-.sorting-controls label {
-  font-size: 16px;
-  font-weight: bold;
+.meal-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0.5rem;
+  line-height: 1.5;
+}
+
+.meal-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f7d7d;
+  margin: 0.5rem;
+}
+
+.meal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0.5rem;
 }

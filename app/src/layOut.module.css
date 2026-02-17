@@ -1,12 +1,11 @@
 .layout {
   display: flex;
   flex-direction: column;
-  min-height: inherit; 
-  border: 1px solid red;
-  }
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
 
-  .content {
-    flex: 1;
-    
-  }
-  
+.content {
+  flex: 1;
+  padding: 0;
+}

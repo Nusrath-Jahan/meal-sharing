@@ -84,7 +84,7 @@ function HomePage() {
               <Meal
                 key={index}
                 meal={meal}
-                showReviewButton={false}
+                showReviewbtn={true}
                 showReservationbtn={true}
                 variant="home"
               />

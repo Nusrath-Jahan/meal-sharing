@@ -3,105 +3,90 @@ import Meal from "./Meal";
 import styles from "./MealsList.module.css";
 
 function MealsList() {
-  const [meals, setMeals] = useState([]); // State to store fetched meals
-  const [loading, setLoading] = useState(true); // State for loading indicator
-  const [error, setError] = useState(null); // State for error messages
-  const [searchTerm, setSearchTerm] = useState(""); // State for search input
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(""); // State for debounced search term
-
-  // Sorting for price
+  const [meals, setMeals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [priceOrder, setPriceOrder] = useState("");
 
-  // Debouncing search input
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
-    }, 500); // Wait for 500ms after the user stops typing
-
-    // Cleanup the timeout when the user types again
+    }, 500);
     return () => clearTimeout(timeoutId);
   }, [searchTerm]);
 
-  // Fetch meals based on the debounced search term, sort field, and sort direction
   const fetchMeals = async (searchQuery = "") => {
     setLoading(true);
     setError(null);
 
     try {
-      // Construct the API endpoint with sorting and search parameters
-
       let url = `${import.meta.env.VITE_API_URL}/api/meals/meals`;
-
       let queryParams = [];
 
-      // If searchQuery exists, add it to the query params
       if (searchQuery) {
-        queryParams.push(`title=${searchQuery}`);
+        const formattedSearch =
+          searchQuery.charAt(0).toUpperCase() +
+          searchQuery.slice(1).toLowerCase();
+        queryParams.push(`title=${formattedSearch}`);
       }
-
-      // Add sorting parameters
-      if (priceOrder) {
+      if (priceOrder)
         queryParams.push(`sortKey=price`, `sortDir=${priceOrder}`);
-      }
-      // Append query parameters to the URL
+
       if (queryParams.length > 0) {
         url += `?${queryParams.join("&")}`;
       }
 
-      const response = await fetch(url); // Fetch meals with the query params
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Status: ${response.status}`);
 
       const data = await response.json();
-      console.log(data);
-      setMeals(data.meals); // Update meals state with fetched data
+      setMeals(Array.isArray(data) ? data : data.meals || []);
     } catch (error) {
-      console.error("Failed to fetch meals:", error);
-      setError("Failed to load meals. Please try again later.");
+      setError("Failed to load meals.");
     } finally {
-      setLoading(false); // Hide loading indicator
+      setLoading(false);
     }
   };
 
-  // Initial fetch on component mount (without search term)
   useEffect(() => {
-    fetchMeals(); // Fetch all meals on component load
-  }, []);
+    fetchMeals(debouncedSearchTerm);
+  }, [debouncedSearchTerm, priceOrder]);
 
-  // Fetch meals when the debounced search term changes
-  useEffect(() => {
-    if (debouncedSearchTerm !== "") {
-      fetchMeals(debouncedSearchTerm); // Fetch meals based on the debounced search term
-    } else {
-      fetchMeals(); // Fetch all meals if no search term
-    }
-  }, [debouncedSearchTerm, priceOrder]); // Re-fetch meals if priceOrder changes
-
-  // Handle form submission to search for meals
-  const handleSearch = (e) => {
-    e.preventDefault(); // Prevent page reload on form submission
-  };
-
-  if (loading) {
-    return <p>Loading meals...</p>; // Show loading indicator while fetching
-  }
-
-  if (error) {
-    return <p>{error}</p>; // Show error message if fetching fails
-  }
+  if (loading) return <p>Loading meals...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
-    <>
-      {/* Search Form and Sorting Controls on the Same Line */}
+    <div className={styles["meals-page-container"]}>
       <div className={styles["controls-container"]}>
-        <form onSubmit={handleSearch}>
-          <input
-            type="text"
-            placeholder="Search meals by title"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
+        {/* Search Form */}
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className={styles["search-form"]}
+        >
+          <div className={styles["search-input-wrapper"]}>
+            <svg
+              className={styles["search-icon"]}
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <input
+              type="text"
+              placeholder="Search meals..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
           <button type="submit">Search</button>
         </form>
 
@@ -113,26 +98,30 @@ function MealsList() {
             value={priceOrder}
             onChange={(e) => setPriceOrder(e.target.value)}
           >
-            <option value="">Select</option>
-            <option value="asc">Price: Low → High </option>
-            <option value="desc">Price: High → Low </option>
+            <option value="">Default</option>
+            <option value="asc">Low → High</option>
+            <option value="desc">High → Low</option>
           </select>
         </div>
       </div>
 
-      {/* Meal List */}
       <div className={styles["meal-container"]}>
         <div className={styles["meals-grid"]}>
           {meals.length > 0 ? (
-            meals.map((meal, id) => (
-              <Meal key={id} meal={meal} variant="all-meals" />
+            meals.map((meal) => (
+              <Meal
+                key={meal.id}
+                meal={meal}
+                variant="all-meals"
+                showReviewbtn={true}
+              />
             ))
           ) : (
             <p>No meals found</p>
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

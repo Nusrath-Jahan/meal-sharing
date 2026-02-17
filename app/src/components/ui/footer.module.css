@@ -1,71 +1,76 @@
-.footerContainer {
-  min-height: 40vh;
-  position: relative;
-}
-
 .footer {
-  background-color: #e3f79d;
-  color: #0c0c0c;
-  padding: 3rem 2rem;
-  width: 100%;
-
+  background-color: #1f2937;
+  color: #f3f4f6;
+  padding: 4rem 2rem 2rem 2rem;
   display: flex;
-  justify-content: space-evenly;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footerContent {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  /* This creates 4 equal columns for perfect alignment */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2rem;
+  margin-bottom: 3rem;
 }
 
-/* Section wrapper */
 .footerSection {
-  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Ensures text inside is left-aligned */
 }
 
-/* TITLES */
-.footerSection h3 {
-  font-size: 1.2rem;
+/* THE TITLES - This makes them all look the same */
+.sectionTitle {
+  font-size: 1rem;
   font-weight: 700;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1.5rem;
+  color: #f3f4f6;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  position: relative;
+  border: none; /* Removes any accidental underlines */
+  text-decoration: none;
 }
 
-/* NORMAL TEXT */
-.footerSection p {
+/* Remove underlines from links by default */
+.footerLinks a, 
+.privacyLink {
+  text-decoration: none;
   font-size: 0.9rem;
-  font-weight: 400;
-  margin: 0.3rem 0;
-  line-height: 1.5;
-}
-
-/* LINKS LIST */
-.footerLinks {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  color: #d1d5db;
+  transition: color 0.3s ease;
 }
 
 .footerLinks li {
-  margin-bottom: 0.4rem;
+  list-style: none;
+  margin-bottom: 0.8rem;
 }
 
-.footerLinks a {
+.footerLinks a:hover, 
+.privacyLink:hover {
+  color: #3ec1a2;
+}
+
+.footerSection p {
   font-size: 0.9rem;
-  color: #090808;
-  text-decoration: none;
-  font-weight: 400;
+  margin: 0.4rem 0;
+  color: #d1d5db;
 }
 
-.footerLinks a:hover {
-  text-decoration: underline;
+/* COPYRIGHT SECTION */
+.copyrightContainer {
+  width: 100%;
+  max-width: 1100px;
+  border-top: 1px solid #374151;
+  padding-top: 2rem;
+  text-align: center;
 }
 
-/* Privacy policy link */
-.footerSection a {
-  font-size: 0.85rem;
-  color: #090808;
-  text-decoration: none;
-}
-
-.footerSection a:hover {
-  text-decoration: underline;
+.copyrightContainer p {
+  font-size: 0.8rem;
+  color: #9ca3af;
 }

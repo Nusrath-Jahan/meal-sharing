@@ -1,10 +1,11 @@
 .reviewFormContainer {
   max-width: 500px;
   margin: 6rem auto;
-  padding: 20px;
-  background-color: #afe0d5;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
 }
 
 .reviewForm {
@@ -13,37 +14,56 @@
 }
 
 .review-text {
-  color: #333;
-  font-size: 1.5rem;
+  color: #1f2937;
+  font-size: 1.25rem;
   text-align: center;
+  font-weight: 600;
 }
 
 .reviewForm label {
-  margin-top: 15px;
-  font-weight: bold;
-  text-align: center;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #374151;
+  display: block;
 }
 
 .reviewForm input[type="text"],
 .reviewForm textarea,
 .reviewForm input[type="number"] {
-  width: 95%;
-  padding: 10px;
-  margin-top: 5px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.reviewForm input:focus,
+.reviewForm textarea:focus {
+  outline: none;
+  border-color: #0f7d7d;
+  box-shadow: 0 0 0 3px rgba(15, 125, 125, 0.1);
 }
 
 .reviewForm button {
-  margin-top: 20px;
-  padding: 12px 0;
-  background-color: #c8d860;
-  color: rgb(18, 17, 17);
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #0f7d7d;
+  color: #ffffff;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(15, 125, 125, 0.25);
 }
 
 .reviewForm button:hover {
-  background-color: #98cb5f;
+  background-color: #0a5555;
+  box-shadow: 0 6px 16px rgba(15, 125, 125, 0.35);
+  transform: translateY(-2px);
 }

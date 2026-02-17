@@ -1,46 +1,62 @@
 .meal-card {
-  background-color: #dbeaa2;
-  border: 1px solid #e0e0e0;
-  border-radius: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   text-align: center;
   width: 300px;
+  padding: 1.5rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.meal-card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  border-color: #0f7d7d;
 }
 
 .meal-image {
-  width: 100%;
+  width: calc(100% + 3rem);
+  margin: -1.5rem -1.5rem 1rem -1.5rem;
   height: 200px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  align-items: center;
+  border-radius: 12px 12px 0 0;
 }
+
 .meal-avail {
   display: flex;
   flex-direction: row;
-  justify-content: right;
-  font-size: 10px;
-  color: #333;
-  margin: 8px 0;
+  justify-content: flex-end;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0.5rem 0;
+  font-weight: 500;
 }
 
 .meal-title {
-  font-size: 1.2em;
-  font-weight: bold;
-  color: #333;
-  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0.5rem 0;
+  line-height: 1.4;
 }
 
 .meal-description {
-  font-size: 1em;
-  color: #333;
-  margin: 8px 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 1rem 0;
+  line-height: 1.5;
+  flex-grow: 1;
 }
 
 .meal-price {
-  font-size: 1.1em;
-  color: #008080;
-  font-weight: bold;
+  font-size: 1.5rem;
+  color: #0f7d7d;
+  font-weight: 700;
+  margin: 1rem 0;
 }
 
 .meal-btn {
@@ -48,45 +64,38 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .res-btn {
-  padding: 10px 20px;
-  font-size: 1em;
-  margin-top: 20px;
-  font-weight: bold;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: #ffffff;
-  background-color: #3ec0a4;
+  background-color: #0f7d7d;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(15, 125, 125, 0.25);
+  flex: 1;
 }
 
-.meal-btn :hover {
-  background-color: #006666;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+.res-btn:hover {
+  background-color: #0a5555;
+  box-shadow: 0 6px 16px rgba(15, 125, 125, 0.35);
+  transform: translateY(-2px);
 }
 
-.meal-btn :active {
-  background-color: #004d4d;
-  transform: translateY(2px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+.res-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(15, 125, 125, 0.25);
 }
 
-.meal-card--reservation {
-  background-color: #b2e4d9;
-  color: black;
-  margin-left: 7rem;
-}
-
-.meal-card--home {
-  background-color: #b2e4d9;
-  color: black;
-}
-
+.meal-card--reservation,
+.meal-card--home,
 .meal-card--all-meals {
-  background-color: #b2e4d9;
-  color: black;
+  background-color: #ffffff;
+  color: #1f2937;
 }
